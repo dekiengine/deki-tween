@@ -40,7 +40,7 @@ extern "C"
     /// Registers the package's components once and returns how many there
     /// are. Call from the editor at startup: the call alone makes the linker
     /// include the DLL and run its static initializers.
-    DEKI_TWEEN_API int DekiTweenEnsureRegistered(void)
+    DEKI_TWEEN_API int DekiTweenEnsureRegistered()
     {
         if (s_TweenRegistered)
         {
@@ -62,12 +62,12 @@ extern "C"
 
 extern "C"
 {
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki Tween Package";
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -76,7 +76,7 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         // Ticks TweenManager from the engine's update loop, so programmatic tweens
         // run without a TweenComponent in the scene.
@@ -84,13 +84,13 @@ extern "C"
         return 0;
     }
 
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         DekiTweenShutdownSystem();
         s_TweenRegistered = false;
     }
 
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiTweenGetAutoComponentCount();
     }
@@ -100,12 +100,12 @@ extern "C"
         return ::DekiTweenGetAutoComponentMeta(index);
     }
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiTweenEnsureRegistered();
     }
 
-    DEKI_PLUGIN_API void DekiPluginOnPlayModeStop(void)
+    DEKI_PLUGIN_API void DekiPluginOnPlayModeStop()
     {
         DekiTween::TweenManager::Instance().KillAll();
     }
@@ -117,7 +117,7 @@ extern "C"
     // Package-specific API, named so linked DLLs do not clash
     // =============================================================================
 
-    DEKI_TWEEN_API const char* DekiTweenGetName(void)
+    DEKI_TWEEN_API const char* DekiTweenGetName()
     {
         return "Tween";
     }
