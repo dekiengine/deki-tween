@@ -84,7 +84,13 @@ public:
     // ========== Runtime Callbacks ==========
 
     std::function<void()> onComplete;
+    /// The pass's progress, 0 to 1, as time runs: not eased, and forward on
+    /// a ping-pong's way back too.
     std::function<void(float progress)> onUpdate;
+    /// Where the motion is, 0 at the start value and 1 at the end: eased, and
+    /// back down on a ping-pong's way back. For animating what the targets do
+    /// not reach, such as a shape's size or a colour.
+    std::function<void(float eased)> onValue;
 
     // ========== Lifecycle ==========
 

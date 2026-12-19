@@ -10,6 +10,11 @@ alongside one that has them.
 
 ## Unreleased
 
+### Added
+- `TweenComponent::onValue`: called each frame with where the motion is,
+  eased, from 0 at the start to 1 at the end and back on a ping-pong. It
+  animates what the targets do not reach, such as a shape's size or colour.
+
 ### Changed
 - Code moved off C idioms, with no change in behaviour: `()` in place of
   `(void)` in parameter lists.

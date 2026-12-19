@@ -80,6 +80,10 @@ void TweenComponent::Update()
 
     ApplyValue(easedT);
 
+    if (onValue)
+    {
+        onValue(easedT);
+    }
     if (onUpdate)
     {
         onUpdate(progress);
