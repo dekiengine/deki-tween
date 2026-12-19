@@ -3,6 +3,8 @@
 #include <deki/Time.h>
 #include <deki/Object.h>
 
+#include <cmath>
+
 namespace DekiTween
 {
 
@@ -200,7 +202,10 @@ void TweenComponent::HandleLoopOrComplete()
     if (loops == -1 || m_CurrentLoop < loops - 1)
     {
         m_CurrentLoop++;
-        m_Elapsed = 0.0f;
+        // The time past the end belongs to the next pass: dropped, each pass
+        // would run up to a frame late, and tweens started at different
+        // moments would drift apart
+        m_Elapsed = duration > 0.0f ? std::fmod(m_Elapsed - duration, duration) : 0.0f;
 
         if (pingPong)
         {

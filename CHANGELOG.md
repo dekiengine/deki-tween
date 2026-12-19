@@ -15,6 +15,11 @@ alongside one that has them.
   eased, from 0 at the start to 1 at the end and back on a ping-pong. It
   animates what the targets do not reach, such as a shape's size or colour.
 
+### Fixed
+- **Looping tweens keep time.** The time past the end of a pass was dropped,
+  so each pass ran up to a frame late, and tweens started at different
+  moments drifted apart. It now goes to the next pass.
+
 ### Changed
 - Code moved off C idioms, with no change in behaviour: `()` in place of
   `(void)` in parameter lists.
