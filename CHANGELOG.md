@@ -20,6 +20,8 @@ alongside one that has them.
   so each pass ran up to a frame late, and tweens started at different
   moments drifted apart. It now goes to the next pass.
 
+## 0.60.0
+
 ### Changed
 - Code moved off C idioms, with no change in behaviour: `()` in place of
   `(void)` in parameter lists.
