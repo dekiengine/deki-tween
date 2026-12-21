@@ -84,7 +84,7 @@ window.addEventListener('load', function () {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">deki-tween<span id="projectnumber">&#160;0.60.1</span>
+   <div id="projectname">deki-tween<span id="projectnumber">&#160;0.70.0</span>
    </div>
    <div id="projectbrief">Deki パッケージリファレンス</div>
   </td>
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <img src="deki-tween.png" alt=""/>
 </div>
     <p>30 種類以上のイージング関数を備えたトゥイーン。インスペクターでは TweenComponent、コードでは TweenManager を使います。</p>
-<p>リポジトリ: <a href="https://github.com/dekiengine/deki-tween">github.com/dekiengine/deki-tween</a> · 最新リリース: 0.60.0 · エンジン 0.40.0 以降が必要</p>
+<p>リポジトリ: <a href="https://github.com/dekiengine/deki-tween">github.com/dekiengine/deki-tween</a> · 最新リリース: 0.70.0 · エンジン 0.40.0 以降が必要</p>
 <p><span class="tt">DekiEditor --packages-add deki-tween &lt;project&gt;</span> か、パッケージマネージャーからインストールします。エンジン自身のコンポーネントと C++ API は <a href="https://dekiengine.github.io/docs/ja/">Deki のドキュメント</a>にあります。</p>
 <p>エディターでは <b>Tween</b> と表示されます。</p>
 <h1 class="doxsection"><a class="anchor" id="components"></a>
@@ -194,22 +194,27 @@ TweenComponent</h2>
 変更履歴</h1>
 <p>変更履歴は英語です。</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-0.60.0</h2>
+0.70.0</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Added</h2>
+<ul>
+<li><span class="tt">TweenComponent::onValue</span>: called each frame with where the motion is, eased, from 0 at the start to 1 at the end and back on a ping-pong. It animates what the targets do not reach, such as a shape's size or colour.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Fixed</h2>
+<ul>
+<li><b>Looping tweens keep time.</b> The time past the end of a pass was dropped, so each pass ran up to a frame late, and tweens started at different moments drifted apart. It now goes to the next pass.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+0.60.0</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Changed</h2>
 <ul>
 <li>Code moved off C idioms, with no change in behaviour: <span class="tt">()</span> in place of <span class="tt">(void)</span> in parameter lists.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-0.40.0</h2>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Changed</h2>
-<ul>
-<li><span class="tt">minEngine</span> 0.40.0: built against engine 0.40.0. A build of this package from before does not load and is rebuilt.</li>
-</ul>
 <p>それ以前のリリース: <a href="https://github.com/dekiengine/deki-tween/blob/master/CHANGELOG.md">CHANGELOG.md</a></p>
 <hr  />
-<p>パッケージのリフレクションデータから生成しています (エンジン 0.60.1)。プロパティ名はシーンファイルで使われるキーです。名前を変えても別名が残ります (<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">互換性</a>)。 </p>
+<p>パッケージのリフレクションデータから生成しています (エンジン 0.70.0)。プロパティ名はシーンファイルで使われるキーです。名前を変えても別名が残ります (<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">互換性</a>)。 </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

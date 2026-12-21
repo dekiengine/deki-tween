@@ -84,7 +84,7 @@ window.addEventListener('load', function () {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">deki-tween<span id="projectnumber">&#160;0.60.1</span>
+   <div id="projectname">deki-tween<span id="projectnumber">&#160;0.70.0</span>
    </div>
    <div id="projectbrief">Deki 包参考</div>
   </td>
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <img src="deki-tween.png" alt=""/>
 </div>
     <p>补间动画，提供 30 多种缓动函数。在检视器中使用 TweenComponent，或在代码中使用 TweenManager。</p>
-<p>仓库：<a href="https://github.com/dekiengine/deki-tween">github.com/dekiengine/deki-tween</a> · 最新版本：0.60.0 · 需要引擎 0.40.0 或更高版本</p>
+<p>仓库：<a href="https://github.com/dekiengine/deki-tween">github.com/dekiengine/deki-tween</a> · 最新版本：0.70.0 · 需要引擎 0.40.0 或更高版本</p>
 <p>使用 <span class="tt">DekiEditor --packages-add deki-tween &lt;project&gt;</span> 或通过包管理器安装。引擎自身的组件和 C++ API 见 <a href="https://dekiengine.github.io/docs/zh/">Deki 文档</a>。</p>
 <p>在编辑器中显示为 **Tween**。</p>
 <h1 class="doxsection"><a class="anchor" id="components"></a>
@@ -194,22 +194,27 @@ TweenComponent</h2>
 更新日志</h1>
 <p>更新日志为英文。</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-0.60.0</h2>
+0.70.0</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Added</h2>
+<ul>
+<li><span class="tt">TweenComponent::onValue</span>: called each frame with where the motion is, eased, from 0 at the start to 1 at the end and back on a ping-pong. It animates what the targets do not reach, such as a shape's size or colour.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Fixed</h2>
+<ul>
+<li><b>Looping tweens keep time.</b> The time past the end of a pass was dropped, so each pass ran up to a frame late, and tweens started at different moments drifted apart. It now goes to the next pass.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+0.60.0</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Changed</h2>
 <ul>
 <li>Code moved off C idioms, with no change in behaviour: <span class="tt">()</span> in place of <span class="tt">(void)</span> in parameter lists.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-0.40.0</h2>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Changed</h2>
-<ul>
-<li><span class="tt">minEngine</span> 0.40.0: built against engine 0.40.0. A build of this package from before does not load and is rebuilt.</li>
-</ul>
 <p>更早的版本：<a href="https://github.com/dekiengine/deki-tween/blob/master/CHANGELOG.md">CHANGELOG.md</a></p>
 <hr  />
-<p>由包的反射数据生成（引擎 0.60.1）。属性名就是场景文件中使用的键。重命名后会保留别名（<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">兼容性</a>）。 </p>
+<p>由包的反射数据生成（引擎 0.70.0）。属性名就是场景文件中使用的键。重命名后会保留别名（<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">兼容性</a>）。 </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
